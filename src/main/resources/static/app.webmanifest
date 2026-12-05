@@ -1,0 +1,21 @@
+{
+  "name": "5.6.7.8 Ballet - Prenotazioni",
+  "short_name": "5678 Ballet",
+  "start_url": "/index.html",
+  "id": "/index.html",
+  "display": "standalone",
+  "background_color": "#fffaf9",
+  "theme_color": "#e0407f",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
