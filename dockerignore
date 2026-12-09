@@ -1,0 +1,8 @@
+target/
+dati/
+.git/
+.idea/
+.vscode/
+*.iml
+*.log
+*.zip

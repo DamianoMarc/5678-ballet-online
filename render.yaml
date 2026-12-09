@@ -1,0 +1,25 @@
+# Blueprint di Render: crea il servizio web dal Dockerfile.
+# Il database NON e' qui: sta su Neon (PostgreSQL), vedi DEPLOY.md.
+services:
+  - type: web
+    name: ballet-booking
+    runtime: docker
+    plan: free              # per evitare lo "sleep" dopo 15 minuti passa a un piano a pagamento
+    region: frankfurt       # UE: stessa area del database Neon (eu-central-1)
+    autoDeploy: true
+    healthCheckPath: /api/health
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: online
+      - key: JWT_SECRET
+        generateValue: true     # generato da Render, non cambiarlo mai dopo: invalida tutti gli accessi
+      - key: ADMIN_EMAIL
+        sync: false             # lo inserisci tu nella dashboard
+      - key: ADMIN_PASSWORD
+        sync: false             # almeno 12 caratteri, va cambiata al primo accesso
+      - key: DB_URL
+        sync: false             # jdbc:postgresql://HOST/DB?sslmode=require
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
